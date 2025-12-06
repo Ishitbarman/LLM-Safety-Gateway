@@ -32,5 +32,3 @@ Tech Stack:
   View the website here- https://sentine.netlify.app/
 
 
-## 🧠 Architecture
-
