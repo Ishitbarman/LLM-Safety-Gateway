@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+/* simple floating animation used by the main panels */
+@keyframes float-soft {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* any element with this class floats gently and has glass blur */
+.floating-panel {
+  animation: float-soft 14s ease-in-out infinite;
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+}
