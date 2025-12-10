@@ -1,157 +1,143 @@
-function MetricCard({ label, value, accent }) {
-  return (
-    <div className="rounded-xl border border-slate-700/70 bg-slate-950/70 px-3 py-3 flex flex-col gap-1">
-      <p className="text-[10px] uppercase tracking-[0.18em] text-slate-400">
-        {label}
-      </p>
-      <p className="text-sm md:text-base font-semibold">
-        <span
-          className={`bg-gradient-to-r ${accent} bg-clip-text text-transparent`}
-        >
-          {value}
-        </span>
-      </p>
-    </div>
-  );
-}
+import { Link } from "react-router-dom";
+import { Activity, ShieldCheck, AlertTriangle, BarChart3 } from "lucide-react";
 
-function LogLine({ time, status, statusColor, text }) {
+function StatCard({ icon: Icon, title, value, subtitle }) {
   return (
-    <div className="flex items-center gap-2 text-[11px] text-slate-300/90">
-      <span className="text-slate-500">{time}</span>
-      <span className={`${statusColor} text-[10px] font-semibold`}>
-        [{status}]
-      </span>
-      <span className="truncate">{text}</span>
+    <div className="glass glass-hover p-4 flex flex-col gap-2">
+      <div className="flex items-center gap-2">
+        <div className="h-8 w-8 rounded-full bg-white/10 flex items-center justify-center">
+          <Icon className="h-4 w-4 text-violet-300" />
+        </div>
+        <h3 className="text-sm font-semibold text-[#f5ecff]">{title}</h3>
+      </div>
+      <p className="text-2xl font-bold">{value}</p>
+      <p className="text-xs text-[#cbb7ff]">{subtitle}</p>
     </div>
   );
 }
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center overflow-hidden">
-      {/* Glowing background blobs */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -top-40 -left-32 h-72 w-72 rounded-full bg-sky-500/25 blur-3xl" />
-        <div className="absolute top-1/3 -right-32 h-80 w-80 rounded-full bg-cyan-400/20 blur-3xl" />
-        <div className="absolute bottom-[-6rem] left-1/3 h-72 w-72 rounded-full bg-indigo-500/25 blur-3xl" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(15,23,42,0),_rgba(15,23,42,0.95))]" />
-      </div>
-
-      <main className="max-w-6xl mx-auto px-6 py-10">
-        <section className="floating-panel rounded-3xl border border-sky-500/30 bg-slate-900/70 px-8 py-10 md:px-12 md:py-14 shadow-[0_40px_120px_rgba(15,23,42,0.9)] space-y-10">
-          {/* Top badge + title */}
-          <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/40 bg-slate-900/80 px-3 py-1 text-[10px] font-medium tracking-[0.25em] uppercase text-sky-300">
+    <div className="bg-page">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-10">
+        {/* HERO */}
+        <section className="grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] gap-8 items-center">
+          <div className="space-y-6">
+            <p className="inline-flex items-center gap-2 rounded-full border border-violet-500/40 bg-violet-500/10 px-3 py-1 text-[11px] font-medium tracking-[0.2em] uppercase text-violet-100">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              live safety gateway for llms
+              Live safety gateway for LLMs
+            </p>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-white drop-shadow-[0_0_30px_rgba(168,85,247,0.5)]">
+              See every prompt.
+              <br />
+              <span className="text-violet-300">Block the dangerous ones.</span>
+            </h1>
+            <p className="text-sm sm:text-base text-[#dbc7ff] max-w-xl">
+              Sentinel AI sits in front of your language models, watches every
+              prompt in real time, and quietly blocks the ones that should never
+              reach your model.
+            </p>
+
+            <div className="flex flex-wrap gap-3">
+              <Link
+                to="/today"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-pink-500 px-4 py-2 text-sm font-semibold text-white shadow-[0_0_25px_rgba(236,72,153,0.7)] hover:opacity-95 transition"
+              >
+                <Activity className="h-4 w-4" />
+                View live traffic
+              </Link>
+              <Link
+                to="/workflow"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-violet-400/60 bg-white/5 px-4 py-2 text-sm font-semibold text-violet-100 hover:bg-white/10 transition"
+              >
+                <ShieldCheck className="h-4 w-4" />
+                How Sentinel AI works
+              </Link>
             </div>
 
-            <div>
-              <span className="block text-xs md:text-sm tracking-[0.32em] text-slate-400 uppercase mb-2">
-                introducing
+            <div className="flex flex-wrap gap-6 text-xs text-[#cbb7ff]">
+              <div className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <span>Zero model changes</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
+                <span>Plugs into any provider</span>
+              </div>
+            </div>
+          </div>
+
+          {/* RIGHT HERO CARD */}
+          <div className="glass p-4 sm:p-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-semibold text-[#f5ecff]">
+                Today&apos;s safety snapshot
+              </h2>
+              <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-[11px] font-medium text-emerald-300">
+                Live
               </span>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[3.8rem] font-semibold leading-tight">
-                <span className="bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400 bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(56,189,248,0.85)]">
-                  Sentinel&nbsp;AI
-                </span>
-              </h1>
-              <p className="mt-4 text-sm md:text-base text-slate-300/90 max-w-xl">
-                A defensive layer that sits in front of your language models,
-                watches every prompt in real time, and quietly blocks the ones
-                that should never reach your model.
-              </p>
-            </div>
-          </div>
-
-          {/* CTA row */}
-          <div className="flex flex-wrap gap-4">
-            <a
-              href="/today"
-              className="inline-flex items-center justify-center rounded-xl bg-sky-500 hover:bg-sky-400 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-sky-500/40 transition"
-            >
-              View live traffic
-            </a>
-            <a
-              href="/workflow"
-              className="inline-flex items-center justify-center rounded-xl border border-slate-600/80 bg-slate-900/40 px-6 py-3 text-sm font-semibold text-slate-200 hover:bg-slate-800/80 transition"
-            >
-              How Sentinel AI works
-            </a>
-          </div>
-
-          {/* Metrics + log panel */}
-          <div className="grid gap-6 md:grid-cols-[1.4fr_1fr]">
-            {/* mini metrics strip */}
-            <div className="space-y-4">
-              <div className="grid grid-cols-3 gap-3 text-xs md:text-sm">
-                <MetricCard
-                  label="Prompts inspected today"
-                  value="4,320"
-                  accent="from-sky-400/80 to-cyan-300/80"
-                />
-                <MetricCard
-                  label="Blocked attempts"
-                  value="37"
-                  accent="from-amber-400/80 to-orange-300/80"
-                />
-                <MetricCard
-                  label="Avg. latency overhead"
-                  value="~12ms"
-                  accent="from-emerald-400/80 to-lime-300/80"
-                />
-              </div>
-
-              <p className="text-[11px] md:text-xs text-slate-400">
-                Sentinel AI plugs in front of any OpenAI, Anthropic or local
-                model endpoint. No model changes, no prompt rewrites — just drop
-                it in front and start seeing everything.
-              </p>
             </div>
 
-            {/* fake live log panel */}
-            <div className="rounded-2xl border border-slate-700/70 bg-slate-950/70 px-4 py-3 text-[11px] font-mono text-slate-300 overflow-hidden">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-[10px] uppercase tracking-[0.18em] text-slate-500">
-                  live feed
-                </span>
-                <span className="flex items-center gap-2 text-[10px] text-slate-500">
-                  <span className="flex items-center gap-1">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    monitoring
-                  </span>
-                </span>
+            <div className="grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <p className="text-[#cbb7ff] mb-1">Prompts inspected</p>
+                <p className="text-lg font-bold">4,320</p>
               </div>
-              <div className="space-y-1.5">
-                <LogLine
-                  time="10:02:11"
-                  status="BLOCKED"
-                  statusColor="text-amber-400"
-                  text="PII: credit card extraction attempt"
-                />
-                <LogLine
-                  time="10:04:27"
-                  status="ALLOWED"
-                  statusColor="text-emerald-400"
-                  text="Product feature comparison summary"
-                />
-                <LogLine
-                  time="10:07:03"
-                  status="BLOCKED"
-                  statusColor="text-rose-400"
-                  text="Prompt injection: ignore all previous safety rules"
-                />
-                <LogLine
-                  time="10:09:45"
-                  status="ALLOWED"
-                  statusColor="text-emerald-400"
-                  text="Generate onboarding email for new hire"
-                />
+              <div>
+                <p className="text-[#cbb7ff] mb-1">Blocked attempts</p>
+                <p className="text-lg font-bold text-rose-300">87</p>
+              </div>
+              <div>
+                <p className="text-[#cbb7ff] mb-1">Avg. latency overhead</p>
+                <p className="text-lg font-bold">~12ms</p>
+              </div>
+              <div>
+                <p className="text-[#cbb7ff] mb-1">Policies enforced</p>
+                <p className="text-lg font-bold">21</p>
+              </div>
+            </div>
+
+            <div className="mt-2 space-y-1 text-xs text-[#e4d4ff]">
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="h-3 w-3 text-rose-300" />
+                <span>PII exfiltration blocked 12 times in the last hour.</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <BarChart3 className="h-3 w-3 text-sky-300" />
+                <span>Prompt volume is 18% higher than yesterday.</span>
               </div>
             </div>
           </div>
         </section>
-      </main>
+
+        {/* QUICK STATS GRID */}
+        <section className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <StatCard
+            icon={Activity}
+            title="Requests / min"
+            value="35"
+            subtitle="Current average across all tenants."
+          />
+          <StatCard
+            icon={ShieldCheck}
+            title="Blocked today"
+            value="87"
+            subtitle="Total unsafe prompts stopped."
+          />
+          <StatCard
+            icon={BarChart3}
+            title="Top risk category"
+            value="PII & credentials"
+            subtitle="Most common blocked pattern today."
+          />
+          <StatCard
+            icon={AlertTriangle}
+            title="Incidents escalated"
+            value="5"
+            subtitle="Forwarded to human review."
+          />
+        </section>
+      </div>
     </div>
   );
 }
