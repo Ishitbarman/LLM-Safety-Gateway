@@ -31,8 +31,3 @@ Tech Stack:
 - **LLM Layer:** Any model (OpenAI-compatible by default)
 
 
-
-
-
-## 🧠 Architecture
-
