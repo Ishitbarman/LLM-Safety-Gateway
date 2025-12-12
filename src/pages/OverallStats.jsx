@@ -73,7 +73,7 @@ export default function OverallStats() {
             <p className="text-xs text-[#cbb7ff] mb-1">Top blocked category</p>
             <p className="text-lg font-bold">PII & credentials</p>
           </div>
-        </section>
+        </section>     
 
         <section className="glass p-4 sm:p-6">
           <h2 className="text-sm font-semibold mb-4 text-[#f5ecff]">
