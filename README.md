@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🛡️ SentinelAI — LLM Safety Gateway
 
 SentinelAI is a **multi-layer AI safety gateway** that filters, analyzes, and sanitizes user prompts **before** they reach the LLM.  
@@ -32,3 +33,6 @@ Tech Stack:
   View the website here- https://sentine.netlify.app/
 
 
+=======
+# LLM-Safety-Gateway
+>>>>>>> origin/main
